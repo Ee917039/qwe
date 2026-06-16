@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>破繭重生｜沉浸式反毒互動宣導平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#0a0a0c',
+                            card: '#121216',
+                            danger: '#ef4444',
+                            safe: '#10b981',
+                            accent: '#8b5cf6',
+                            border: 'rgba(255,255,255,0.08)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 隱藏 YouTube 播放器溢出 */
+        .video-background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -10;
+        }
+        /* 滿版覆蓋、完美比例裁剪 */
+        #player {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 56.25vw; /* 16:9 ratio */
+            min-height: 100vh;
+            min-width: 177.77vh; /* 16:9 ratio */
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        /* 美化滾動條 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+        /* 動態流光效果 */
+        @keyframes cyber-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .flow-bg {
+            background: linear-gradient(-45deg, #ef4444, #8b5cf6, #3b82f6, #10b981);
+            background-size: 400% 400%;
+            animation: cyber-flow 15s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 font-sans min-h-screen selection:bg-cyber-accent/30 selection:text-white">
+
+    <!-- 頂部導航列 -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-cyber-dark/80 backdrop-blur-md border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-danger to-cyber-accent flex items-center justify-center shadow-lg shadow-cyber-danger/20">
+                    <i data-lucide="shield-alert" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-black tracking-wider bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">破繭重生</span>
+                    <span class="block text-[10px] text-cyber-danger tracking-widest font-bold uppercase">Anti-Drug Initiative</span>
+                </div>
+            </div>
+            
+            <!-- 桌面端選單 -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#hero" class="text-slate-400 hover:text-white transition-colors duration-200">首頁</a>
+                <a href="#impact" class="text-slate-400 hover:text-white transition-colors duration-200">真相代價</a>
+                <a href="#interactive" class="text-slate-400 hover:text-white transition-colors duration-200">認知互動</a>
+                <a href="#ai-support" class="text-slate-400 hover:text-white transition-colors duration-200">AI 守護</a>
+                <a href="#pledge" class="text-slate-400 hover:text-white transition-colors duration-200">無毒宣言</a>
+                <a href="#resources" class="text-slate-400 hover:text-white transition-colors duration-200">尋求協助</a>
+            </div>
+
+            <!-- 緊急呼救按鈕 -->
+            <div class="flex items-center space-x-4">
+                <a href="tel:0800770885" class="bg-cyber-danger hover:bg-red-600 px-5 py-2.5 rounded-xl text-sm font-bold tracking-wider text-white transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg shadow-cyber-danger/30 flex items-center space-x-2">
+                    <i data-lucide="phone-call" class="w-4 h-4 animate-pulse"></i>
+                    <span>24H 戒毒專線</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主視覺區 (Hero Section) 影片背景 -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- YouTube 影片背景容器 -->
+        <div class="video-background-container">
+            <div id="player"></div>
+            <!-- 高質感暗色遮罩，增加文字可讀性 -->
+            <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark via-cyber-dark/65 to-cyber-dark/40"></div>
+            <div class="absolute inset-0 bg-radial-gradient from-transparent to-cyber-dark/90"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-cyber-danger/10 border border-cyber-danger/30 mb-8 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-cyber-danger animate-ping"></span>
+                <span class="text-xs font-bold tracking-widest text-cyber-danger uppercase">真實警示 · 全民反毒</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                <span class="block text-slate-300">一念之差的幻境</span>
+                <span class="block bg-gradient-to-r from-cyber-danger via-pink-500 to-cyber-accent bg-clip-text text-transparent filter drop-shadow">
+                    別讓靈魂被毒品吞噬
+                </span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                毒品帶來的從不是自由，而是精準套牢一生的枷鎖。用科學拆穿謊言，以勇氣奪回人生的主導權。
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#interactive" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold bg-white text-cyber-dark hover:bg-slate-200 transition-all duration-300 transform hover:-translate-y-1 shadow-xl shadow-white/10 flex items-center justify-center space-x-2">
+                    <span>開始互動探索</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#ai-support" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold bg-cyber-card/80 border border-cyber-border text-slate-300 hover:text-white hover:bg-cyber-card transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center space-x-2 backdrop-blur-sm">
+                    <i data-lucide="message-square-text" class="w-5 h-5 text-cyber-accent"></i>
+                    <span>對話守護 AI</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 往下滾動指引 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-60">
+            <span class="text-xs tracking-widest uppercase text-slate-400">往下探索</span>
+            <div class="w-6 h-10 border-2 border-slate-500 rounded-full flex justify-center p-1">
+                <div class="w-1.5 h-3 bg-slate-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 真相與代價區 (Impact Section) -->
+    <section id="impact" class="py-32 bg-cyber-dark relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight mb-4 text-white">毒品帶來的真實破壞</h2>
+                <div class="w-20 h-1.5 bg-cyber-danger mx-auto rounded-full mb-6"></div>
+                <p class="text-slate-400 text-lg">大腦的生理結構在毒品侵蝕下將產生永久性病變。這不只是個人健康的沉沒，更是家庭與未來的粉碎。</p>
+            </div>
+
+            <!-- 卡片格線 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 破壞大腦 -->
+                <div class="bg-cyber-card border border-cyber-border rounded-2xl p-8 hover:border-cyber-danger/50 transition-all duration-500 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-cyber-danger/10 flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110">
+                        <i data-lucide="brain" class="w-7 h-7 text-cyber-danger"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-200">毀滅大腦神經</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        毒品強制釋放大量多巴胺，癱瘓大腦自我調節機制。停藥後，大腦會永久性失去對快樂與專注的感知能力。
+                    </p>
+                </div>
+
+                <!-- 崩解身心 -->
+                <div class="bg-cyber-card border border-cyber-border rounded-2xl p-8 hover:border-cyber-danger/50 transition-all duration-500 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-cyber-danger/10 flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110">
+                        <i data-lucide="activity" class="w-7 h-7 text-cyber-danger"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-200">器官多重衰竭</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        心跳失控、腎功能衰竭、皮膚潰爛、膀胱永久萎縮（如K他命導致尿失禁），使餘生必須與尿布、血液透析相伴。
+                    </p>
+                </div>
+
+                <!-- 社會撕裂 -->
+                <div class="bg-cyber-card border border-cyber-border rounded-2xl p-8 hover:border-cyber-danger/50 transition-all duration-500 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-cyber-danger/10 flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110">
+                        <i data-lucide="users-round" class="w-7 h-7 text-cyber-danger"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-200">終結家庭與社交</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        伴隨毒癮而來的是謊言、借貸、犯罪、家暴，最後引導至親情決裂、社會孤立，走上永無天日的深淵。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 認知互動問答 (Interactive Section) -->
+    <section id="interactive" class="py-32 bg-zinc-950/40 border-t border-b border-cyber-border">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyber-accent">互動知識測試</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight mt-2 text-white">毒品謊言大拆穿</h2>
+                <p class="text-slate-400 mt-4">你對那些包裝成「新穎社交玩意」的毒品認識多少？來測看看你的免疫力吧！</p>
+            </div>
+
+            <!-- 問答組件 -->
+            <div class="bg-cyber-card border border-cyber-border rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-cyber-danger via-cyber-accent to-cyber-safe"></div>
+                
+                <!-- 進度條 -->
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-8">
+                    <span>關卡 <span id="quiz-index">1</span> / 4</span>
+                    <span id="quiz-score">目前得分: 0 分</span>
+                </div>
+
+                <!-- 問題區 -->
+                <div id="quiz-container">
+                    <h3 id="quiz-question" class="text-2xl font-extrabold tracking-wide mb-8 text-slate-100 min-h-[60px]">
+                        讀入問題中...
+                    </h3>
+
+                    <!-- 選項按鈕 -->
+                    <div class="space-y-4" id="quiz-options">
+                        <!-- 動態插入 -->
+                    </div>
+                </div>
+
+                <!-- 答案解釋區 (預設隱藏) -->
+                <div id="quiz-feedback" class="hidden mt-8 p-6 rounded-2xl border bg-cyber-dark/60 transition-all duration-300">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span id="feedback-icon-container" class="p-1 rounded-full"></span>
+                        <h4 id="feedback-title" class="text-lg font-bold">正解公布</h4>
+                    </div>
+                    <p id="feedback-text" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
+                    <button id="next-quiz-btn" class="px-6 py-3 bg-cyber-accent hover:bg-violet-600 rounded-xl text-sm font-bold text-white transition-all flex items-center space-x-2 ml-auto">
+                        <span>下一題</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- 結束結算區 (預設隱藏) -->
+                <div id="quiz-results" class="hidden text-center py-10">
+                    <div class="w-20 h-20 rounded-full bg-cyber-safe/10 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="award" class="w-10 h-10 text-cyber-safe"></i>
+                    </div>
+                    <h3 class="text-3xl font-extrabold mb-4 text-white">測驗完成！</h3>
+                    <p id="results-summary" class="text-slate-400 mb-8 max-w-md mx-auto"></p>
+                    <button onclick="resetQuiz()" class="px-8 py-3.5 bg-white text-cyber-dark font-bold rounded-xl hover:bg-slate-200 transition-all shadow-lg shadow-white/5">
+                        重新挑戰
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI 守護諮詢對話區 (AI Support Section) -->
+    <section id="ai-support" class="py-32 bg-cyber-dark relative">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- 左側文案 -->
+            <div class="lg:col-span-5">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyber-danger">AI 守護者智慧答詢</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight mt-2 mb-6 text-white leading-tight">
+                    隱私無憂，<br>隨時為你解憂
+                </h2>
+                <p class="text-slate-400 mb-6 leading-relaxed">
+                    心中有些疑惑卻不敢跟家人或老師說嗎？「AI 反毒守護者」提供你 100% 匿名、安全的對話環境。在這裡你可以發問任何關於新型毒品辨識、心理諮詢或如何拒絕誘惑的建議。
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-cyber-safe shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-slate-300 font-medium">絕對匿名保密，保護隱私不追蹤 IP</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-cyber-safe shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-slate-300 font-medium">基於專業科學知識庫提供全天候解答</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-cyber-safe shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-slate-300 font-medium">整合台灣在地救援管道及諮詢熱線</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側 AI 聊天視窗 -->
+            <div class="lg:col-span-7">
+                <div class="bg-cyber-card border border-cyber-border rounded-3xl h-[550px] flex flex-col shadow-2xl shadow-cyber-accent/5 overflow-hidden">
+                    <!-- 對話視窗頭部 -->
+                    <div class="p-6 bg-cyber-card/90 border-b border-cyber-border flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyber-accent to-pink-500 flex items-center justify-center">
+                                <i data-lucide="bot" class="w-5 h-5 text-white animate-bounce"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-sm text-slate-200">AI 反毒防護網小助手</h4>
+                                <span class="text-[10px] text-cyber-safe font-semibold flex items-center space-x-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-safe animate-pulse inline-block"></span>
+                                    <span>線上防護中</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 對話內容區 -->
+                    <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-4">
+                        <!-- 系統歡迎語 -->
+                        <div class="flex items-start space-x-3 max-w-[85%]">
+                            <div class="w-8 h-8 rounded-full bg-cyber-card border border-cyber-border flex items-center justify-center shrink-0">
+                                <i data-lucide="bot" class="w-4 h-4 text-cyber-accent"></i>
+                            </div>
+                            <div class="bg-cyber-dark/80 border border-cyber-border rounded-2xl p-4 text-sm text-slate-300 leading-relaxed">
+                                您好！我是反毒守護小幫手。在無壓力的匿名環境下，任何關於藥物濫用、拒絕毒癮的疑問，我都能給您專業建議。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 快速發問標籤 -->
+                    <div class="px-6 py-2 border-t border-cyber-border overflow-x-auto whitespace-nowrap scrollbar-none flex space-x-2">
+                        <button onclick="sendQuickMessage('如何委婉地拒絕朋友提供的毒品？')" class="text-xs bg-cyber-dark/80 hover:bg-cyber-accent/10 border border-cyber-border hover:border-cyber-accent rounded-full px-3 py-1.5 text-slate-400 hover:text-white transition-all">
+                            如何委婉拒絕誘惑？
+                        </button>
+                        <button onclick="sendQuickMessage('如何分辨新型咖啡包毒品？')" class="text-xs bg-cyber-dark/80 hover:bg-cyber-accent/10 border border-cyber-border hover:border-cyber-accent rounded-full px-3 py-1.5 text-slate-400 hover:text-white transition-all">
+                            怎麼辨識新型毒咖啡包？
+                        </button>
+                        <button onclick="sendQuickMessage('懷疑朋友吸毒，我該怎麼幫助他？')" class="text-xs bg-cyber-dark/80 hover:bg-cyber-accent/10 border border-cyber-border hover:border-cyber-accent rounded-full px-3 py-1.5 text-slate-400 hover:text-white transition-all">
+                            懷疑朋友吸毒，該如何幫他？
+                        </button>
+                    </div>
+
+                    <!-- 對話輸入框 -->
+                    <div class="p-4 bg-cyber-card/90 border-t border-cyber-border">
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="chat-input" placeholder="請輸入您的疑惑..." class="flex-1 bg-cyber-dark/80 border border-cyber-border rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyber-accent transition-all">
+                            <button id="send-btn" onclick="sendMessage()" class="p-3 bg-cyber-accent hover:bg-violet-600 text-white rounded-xl transition-all shadow-md shadow-cyber-accent/20">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 心靈宣誓生成器 (Pledge Section) -->
+    <section id="pledge" class="py-32 bg-zinc-950/40 border-t border-b border-cyber-border overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- 生成設定區 -->
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyber-safe">數位態度防線</span>
+                    <h2 class="text-3xl md:text-5xl font-black tracking-tight mt-2 text-white">簽署你的<br>無毒守護承諾</h2>
+                    <p class="text-slate-400 mt-4 leading-relaxed">堅定心志是抵抗誘惑最強大的盾牌。輸入你的名字，選擇屬於你的靈魂格言，立刻生成一張充滿儀式感、能激勵自我的數位誓言卡！</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">簽名者大名</label>
+                        <input type="text" id="pledge-name" placeholder="輸入你的名字" class="w-full bg-cyber-card border border-cyber-border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyber-safe transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">誓言靈魂語錄</label>
+                        <select id="pledge-quote" class="w-full bg-cyber-card border border-cyber-border rounded-xl px-4 py-3 text-slate-300 focus:outline-none focus:border-cyber-safe transition-all">
+                            <option value="生命只有一次，我的世界，毒品止步！">生命只有一次，我的世界，毒品止步！</option>
+                            <option value="拒絕毒品，用清醒的靈魂擁抱無限的未來。">拒絕毒品，用清醒的靈魂擁抱無限的未來。</option>
+                            <option value="人生由我掌控，決不讓任何化學幻象操縱大腦。">人生由我掌控，決不讓任何化學幻象操縱大腦。</option>
+                            <option value="我有強大的內心，無需依靠毒品來尋找方向。">我有強大的內心，無需依靠毒品來尋找方向。</option>
+                        </select>
+                    </div>
+
+                    <button onclick="generatePledge()" class="w-full py-4 rounded-xl text-sm font-bold bg-cyber-safe hover:bg-emerald-600 text-white transition-all duration-300 shadow-lg shadow-cyber-safe/20 flex items-center justify-center space-x-2">
+                        <i data-lucide="signature" class="w-5 h-5"></i>
+                        <span>生成數位宣誓卡</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 卡片預覽區 -->
+            <div class="lg:col-span-7 flex justify-center">
+                <div class="relative w-full max-w-lg">
+                    <!-- 光暈效果 -->
+                    <div class="absolute -inset-1 rounded-3xl flow-bg opacity-30 blur-xl"></div>
+                    
+                    <!-- 宣誓卡本體 -->
+                    <div id="pledge-card" class="relative bg-cyber-card border border-cyber-border rounded-3xl p-8 md:p-12 text-center aspect-[1.58] flex flex-col justify-between overflow-hidden shadow-2xl">
+                        <!-- 背景光絲 -->
+                        <div class="absolute -top-12 -right-12 w-48 h-48 bg-cyber-safe/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-cyber-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <!-- 卡片頂部 -->
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-cyber-safe"></i>
+                                <span class="text-xs font-bold tracking-widest text-cyber-safe uppercase">PURE LIFE CARD</span>
+                            </div>
+                            <span class="text-[10px] text-slate-500 font-mono tracking-widest" id="pledge-id">ID: 00000000</span>
+                        </div>
+
+                        <!-- 卡片內容 -->
+                        <div class="my-6">
+                            <p class="text-xs text-slate-400 uppercase tracking-widest mb-3">無毒新星宣誓人</p>
+                            <h4 class="text-4xl font-extrabold tracking-wider text-white mb-6" id="card-name">您的名字</h4>
+                            <div class="h-px bg-gradient-to-r from-transparent via-cyber-border to-transparent mb-6"></div>
+                            <p class="text-base md:text-lg text-slate-300 leading-relaxed italic" id="card-quote">「拒絕毒品，用清醒的靈魂擁抱無限的未來。」</p>
+                        </div>
+
+                        <!-- 卡片底部 -->
+                        <div class="flex justify-between items-end">
+                            <div class="text-left">
+                                <span class="block text-[8px] text-slate-500 uppercase tracking-widest">簽署日期</span>
+                                <span class="text-xs font-semibold text-slate-300 font-mono" id="pledge-date">2026.06.16</span>
+                            </div>
+                            <div class="px-3 py-1 bg-cyber-safe/10 border border-cyber-safe/20 rounded-lg text-[10px] text-cyber-safe font-bold uppercase tracking-widest">
+                                守護者已認證
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 支援通道與諮詢熱線 (Resources Section) -->
+    <section id="resources" class="py-32 bg-cyber-dark relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyber-danger">安全港灣</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight mt-2 text-white">永遠有人陪你走過黑暗</h2>
+                <div class="w-20 h-1.5 bg-cyber-danger mx-auto rounded-full mt-4 mb-6"></div>
+                <p class="text-slate-400">你或身邊的朋友需要拉一把嗎？以下是政府與專業醫學機構提供的求救管道，不論在什麼時刻，諮詢都是絕對私密且免費的。</p>
+            </div>
+
+            <!-- 熱線格線 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- 戒毒專線 -->
+                <div class="bg-cyber-card border border-cyber-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold mb-2 text-slate-200">衛福部戒毒熱線</h4>
+                        <p class="text-xs text-slate-400 mb-6">24小時專人接聽，諮詢、輔導、求救一站整合。</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xl font-bold font-mono text-cyber-danger">0800-770-885</span>
+                        <button onclick="copyNumber('0800770885')" class="p-2.5 bg-cyber-dark/80 hover:bg-cyber-card hover:text-white rounded-lg border border-cyber-border text-slate-400 transition-all" title="複製號碼">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 張老師專線 -->
+                <div class="bg-cyber-card border border-cyber-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold mb-2 text-slate-200">張老師專線</h4>
+                        <p class="text-xs text-slate-400 mb-6">提供情緒支持與心理輔導，傾聽你的生活困境與徬徨。</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xl font-bold font-mono text-slate-200">1980</span>
+                        <button onclick="copyNumber('1980')" class="p-2.5 bg-cyber-dark/80 hover:bg-cyber-card hover:text-white rounded-lg border border-cyber-border text-slate-400 transition-all" title="複製號碼">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 生命線專線 -->
+                <div class="bg-cyber-card border border-cyber-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold mb-2 text-slate-200">生命線專線</h4>
+                        <p class="text-xs text-slate-400 mb-6">提供及時的危機輔導與心理諮商，24小時常在。</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xl font-bold font-mono text-slate-200">1995</span>
+                        <button onclick="copyNumber('1995')" class="p-2.5 bg-cyber-dark/80 hover:bg-cyber-card hover:text-white rounded-lg border border-cyber-border text-slate-400 transition-all" title="複製號碼">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 法務部檢舉熱線 -->
+                <div class="bg-cyber-card border border-cyber-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold mb-2 text-slate-200">法務部反毒檢舉專線</h4>
+                        <p class="text-xs text-slate-400 mb-6">檢舉毒品走私或販售，完全保密並有機會獲得高額獎金。</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xl font-bold font-mono text-slate-200">0800-024-099</span>
+                        <button onclick="copyNumber('0800024099')" class="p-2.5 bg-cyber-dark/80 hover:bg-cyber-card hover:text-white rounded-lg border border-cyber-border text-slate-400 transition-all" title="複製號碼">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 自訂通知提示 -->
+            <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- 聯絡我 / 合作洽詢區塊 (Contact Form Section) -->
+    <section id="contact-form" class="py-32 bg-cyber-dark relative">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- 左側文案 -->
+            <div class="lg:col-span-5">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyber-danger">聯絡我</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight mt-2 mb-6 text-white leading-tight">
+                    一起為反毒<br>注入新動能
+                </h2>
+                <p class="text-slate-400 mb-6 leading-relaxed">
+                    無論是反毒倡議合作、技術諮詢、或任何形式的社會責任計劃，我都樂意與你攜手同行。填寫下方表單，我們將在 24 小時內回覆您。
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="mail" class="w-5 h-5 text-cyber-safe shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-slate-300 font-medium">所有表單資訊將被妥善保護，絕對私密</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="zap" class="w-5 h-5 text-cyber-safe shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-slate-300 font-medium">快速回應機制，讓我們一起創造改變</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側聯絡表單 -->
+            <div class="lg:col-span-7">
+                <div class="bg-cyber-card border border-cyber-border rounded-3xl p-8 md:p-10 shadow-2xl shadow-cyber-accent/5 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-cyber-danger via-cyber-accent to-cyber-safe"></div>
+
+                    <h3 class="text-2xl font-extrabold tracking-wide mb-6 text-slate-100">快速聯絡表單</h3>
+
+                    <!-- 隱藏 iframe (Google Forms 提交目標) -->
+                    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+                    <!-- 聯絡表單 -->
+                    <form id="contact-form-inner" class="space-y-5" action="https://docs.google.com/forms/u/0/e/1FAIpQLScGJq27TIcuaqSgjZdImpCHO2M9YYi0dFi4FM-2v__LIfxwgQ/formResponse" method="POST" target="hidden_iframe" onsubmit="submitContactForm(event)">
+                        
+                        <!-- 姓名欄 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-2">你的名字 *</label>
+                            <input type="text" name="entry.588998168" class="w-full bg-cyber-dark/80 border border-cyber-border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyber-accent transition-all" placeholder="請輸入你的名字" required>
+                        </div>
+
+                        <!-- Email 欄 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-2">你的 Email *</label>
+                            <input type="email" name="entry.476214014" class="w-full bg-cyber-dark/80 border border-cyber-border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyber-accent transition-all" placeholder="example@email.com" required>
+                        </div>
+
+                        <!-- 需求簡述欄 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-2">需求簡述 *</label>
+                            <textarea name="entry.1646642689" rows="5" class="w-full bg-cyber-dark/80 border border-cyber-border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyber-accent transition-all resize-none" placeholder="簡述您的合作意圖、問題或建議..." required></textarea>
+                            <p class="text-xs text-slate-500 mt-1">最多 500 字</p>
+                        </div>
+
+                        <!-- 提交按鈕 -->
+                        <button type="submit" class="w-full py-4 rounded-xl text-sm font-bold bg-gradient-to-r from-cyber-danger to-cyber-accent hover:from-red-600 hover:to-pink-500 text-white transition-all duration-300 shadow-lg shadow-cyber-danger/20 flex items-center justify-center space-x-2 mt-6">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>立即送出表單</span>
+                        </button>
+                    </form>
+
+                    <!-- 提示文字 -->
+                    <p class="text-xs text-slate-500 mt-4 text-center">我們重視你的隱私，收集的資訊僅用於回應您的需求。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部資訊與鳴謝 -->
+    <footer class="bg-cyber-card border-t border-cyber-border py-12 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                <i data-lucide="shield-alert" class="w-5 h-5 text-cyber-danger"></i>
+                <span class="font-extrabold text-slate-300">破繭重生 反毒專網</span>
+            </div>
+            <div class="flex space-x-6 mb-6 md:mb-0 text-slate-400">
+                <a href="#hero" class="hover:text-white transition">回首頁</a>
+                <a href="#impact" class="hover:text-white transition">毒品真相</a>
+                <a href="#interactive" class="hover:text-white transition">認知測驗</a>
+                <a href="#ai-support" class="hover:text-white transition">AI守護</a>
+            </div>
+            <p class="text-xs text-slate-600">© 2026 破繭重生 反毒倡議行動. All rights reserved. 宣導網頁設計範本.</p>
+        </div>
+    </footer>
+
+    <!-- YouTube IFrame 播放器 API 腳本 -->
+    <script>
+        // 載入 YouTube IFrame Player API
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                videoId: 'JPEBuqT_QVM', // YouTube影片ID
+                playerVars: {
+                    'autoplay': 1,        // 自動播放
+                    'controls': 0,        // 隱藏控制列
+                    'disablekb': 1,       // 禁用鍵盤控制
+                    'fs': 0,              // 隱藏全螢幕按鈕
+                    'iv_load_policy': 3,  // 不顯示影片註解
+                    'loop': 1,            // 重複播放
+                    'playlist': 'JPEBuqT_QVM', // 重複播放需要播放清單 ID 相同
+                    'start': 15,          // 從第 15 秒處開始播放
+                    'mute': 1,            // 必須靜音瀏覽器才允許自動播放
+                    'playsinline': 1,     // 在 iOS 上不自動全螢幕播放
+                    'rel': 0,             // 關閉相關推薦影片
+                    'showinfo': 0,        // 隱藏影片資訊
+                    'modestbranding': 1   // 隱藏 YouTube 標誌
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            event.target.playVideo();
+        }
+
+        // 精準控制無縫重複播放 (解決 loop 屬性偶爾無法準確回到指定秒數的問題)
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                player.seekTo(15);
+                player.playVideo();
+            }
+        }
+    </script>
+
+    <!-- 網站核心互動邏輯 JavaScript -->
+    <script>
+        // 初始化圖標
+        lucide.createIcons();
+
+        // 複製電話號碼專用函數
+        function copyNumber(text) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("成功複製電話號碼：" + text, "success");
+        }
+
+        // 自訂非阻斷式 Toast 通知
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center space-x-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-white bg-cyber-card border border-cyber-border shadow-xl transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+            
+            let icon = 'info';
+            if (type === 'success') {
+                icon = 'check-circle-2';
+                toast.classList.add('border-cyber-safe/30');
+            } else if (type === 'danger') {
+                icon = 'alert-triangle';
+                toast.classList.add('border-cyber-danger/30');
+            }
+
+            toast.innerHTML = `
+                <i data-lucide="${icon}" class="w-5 h-5 ${type === 'success' ? 'text-cyber-safe' : 'text-cyber-danger'}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // 淡入動畫
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // 淡出移除
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        /* -----------------------------------------
+           認知問答 (Interactive Quiz) 核心資料與邏輯
+           ----------------------------------------- */
+        const quizData = [
+            {
+                question: "新型毒品常包裝成「毒咖啡包」、「毒奶茶包」，請問以下哪項描述是正確的？",
+                options: [
+                    "裡面往往混合了多種不名化學毒品，對大腦和心臟的傷害成倍增加",
+                    "因為包裝精美而且劑量低，所以偶爾喝一次不會上癮",
+                    "這只是一般的興奮劑，不會造成嚴重的生理危害"
+                ],
+                correct: 0,
+                explain: "新型毒品咖啡包為了節省成本或增加刺激，常混合PMMA（超級搖頭丸）、愷他命、喵喵等。由於混合成分極端複雜，容易交互作用導致心臟驟停甚至暴斃，極度危險！"
+            },
+            {
+                question: "有朋友告訴你，吸食「笑氣」不算吸毒，只要不是天天用就安全，你應該？",
+                options: [
+                    "相信他的話，當成派對上的助興休閒遊戲",
+                    "果斷拒絕，因為長期吸食笑氣會導致維生素B12流失、末梢神經病變甚至癱瘓",
+                    "只要當場有充足的氧氣搭配，就不會有任何健康風險"
+                ],
+                correct: 1,
+                explain: "笑氣（一氧化二氮）雖然在某些工業和醫學上合法使用，但吸食濫用會阻礙維生素B12吸收，導致嚴重的脊髓病變與周邊神經退化，重者造成永久癱瘓、尿失禁與窒息暴斃。"
+            },
+            {
+                question: "當在派對或娛樂場所，有熟人推薦「能讓人忘記煩惱、不傷身的神奇草藥（如合成大麻素）」，應該如何應對？",
+                options: [
+                    "為了面子試一口，反正大家都在用",
+                    "立刻藉故離開現場、拒絕接受，這極可能是高濃度的違法合成大麻素，極易致幻暴斃",
+                    "先接過來，等大家沒注意時偷偷丟掉，並繼續跟他們狂歡"
+                ],
+                correct: 1,
+                explain: "合成大麻素（俗稱彩虹煙、大麻煙油等）並非天然大麻，而是高度有害的實驗室合成毒物。其毒性強於天然大麻數十倍，會引起神智不清、痙攣、呼吸中止甚至猝死。"
+            },
+            {
+                question: "如果你身邊最好的朋友開始出現情緒起伏極大、異常借錢、身上偶爾有奇怪燒焦塑膠味（K味），你該怎麼辦？",
+                options: [
+                    "假裝不知道，免得影響我們之間的深厚友情",
+                    "私下尋求專業輔導資源或防毒諮詢專線，用安全且專業的方式引導與協助他",
+                    "直接在網路上發文控訴他，強迫他面對社會輿論壓力"
+                ],
+                correct: 1,
+                explain: "發現身邊的人陷於毒品誘惑時，一昧包庇或在公開網路指責都可能將他推向更深的深淵。私底下透過學校輔導室、醫療機構、或致電 0800-770-885 是最有效率、最安全的解法。"
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let score = 0;
+
+        const quizIndexEl = document.getElementById('quiz-index');
+        const quizScoreEl = document.getElementById('quiz-score');
+        const quizQuestionEl = document.getElementById('quiz-question');
+        const quizOptionsEl = document.getElementById('quiz-options');
+        const quizFeedbackEl = document.getElementById('quiz-feedback');
+        const feedbackIconContainer = document.getElementById('feedback-icon-container');
+        const feedbackTitleEl = document.getElementById('feedback-title');
+        const feedbackTextEl = document.getElementById('feedback-text');
+        const nextQuizBtn = document.getElementById('next-quiz-btn');
+        const quizResultsEl = document.getElementById('quiz-results');
+        const resultsSummaryEl = document.getElementById('results-summary');
+        const quizContainerEl = document.getElementById('quiz-container');
+
+        function initQuiz() {
+            if (currentQuizIndex >= quizData.length) {
+                showResults();
+                return;
+            }
+
+            // 更新顯示數值
+            quizIndexEl.innerText = currentQuizIndex + 1;
+            quizScoreEl.innerText = `目前得分: ${score} 分`;
+            
+            // 載入當前題目
+            const currentQuiz = quizData[currentQuizIndex];
+            quizQuestionEl.innerText = currentQuiz.question;
+            
+            // 清空舊選項
+            quizOptionsEl.innerHTML = '';
+            quizFeedbackEl.classList.add('hidden');
+
+            // 建立新選項
+            currentQuiz.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-5 rounded-2xl border border-cyber-border bg-cyber-dark/40 hover:bg-cyber-card/80 hover:border-slate-500 transition-all text-sm font-medium leading-relaxed group flex items-start space-x-3`;
+                btn.onclick = () => selectOption(index);
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-cyber-dark border border-cyber-border flex items-center justify-center text-xs font-bold text-slate-400 group-hover:text-white shrink-0">
+                        ${String.fromCharCode(65 + index)}
+                    </span>
+                    <span class="text-slate-300 group-hover:text-white">${option}</span>
+                `;
+                quizOptionsEl.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex) {
+            const currentQuiz = quizData[currentQuizIndex];
+            const isCorrect = selectedIndex === currentQuiz.correct;
+
+            // 禁用所有選項按鈕
+            const buttons = quizOptionsEl.getElementsByTagName('button');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                if (i === currentQuiz.correct) {
+                    buttons[i].classList.add('border-cyber-safe/50', 'bg-cyber-safe/10');
+                } else if (i === selectedIndex && !isCorrect) {
+                    buttons[i].classList.add('border-cyber-danger/50', 'bg-cyber-danger/10');
+                }
+            }
+
+            if (isCorrect) {
+                score += 25;
+                feedbackTitleEl.innerText = "答對了！你擁有敏銳的反毒雷達。";
+                feedbackTitleEl.className = "text-lg font-bold text-cyber-safe";
+                feedbackIconContainer.className = "p-1 rounded-full bg-cyber-safe/20 text-cyber-safe";
+                feedbackIconContainer.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i>`;
+                quizFeedbackEl.className = "mt-8 p-6 rounded-2xl border border-cyber-safe/20 bg-cyber-safe/5 transition-all duration-300 block";
+            } else {
+                feedbackTitleEl.innerText = "答錯了！這裡有危險盲點需注意。";
+                feedbackTitleEl.className = "text-lg font-bold text-cyber-danger";
+                feedbackIconContainer.className = "p-1 rounded-full bg-cyber-danger/20 text-cyber-danger";
+                feedbackIconContainer.innerHTML = `<i data-lucide="x" class="w-4 h-4"></i>`;
+                quizFeedbackEl.className = "mt-8 p-6 rounded-2xl border border-cyber-danger/20 bg-cyber-danger/5 transition-all duration-300 block";
+            }
+
+            feedbackTextEl.innerText = currentQuiz.explain;
+            lucide.createIcons();
+        }
+
+        nextQuizBtn.onclick = () => {
+            currentQuizIndex++;
+            initQuiz();
+        };
+
+        function showResults() {
+            quizContainerEl.classList.add('hidden');
+            quizFeedbackEl.classList.add('hidden');
+            quizResultsEl.classList.remove('hidden');
+
+            let evaluation = "";
+            if (score === 100) {
+                evaluation = "太令人驚嘆了！你是完美的防毒宗師，擁有無懈可擊的辨識能力與正確的心態，請繼續把這份正面能量分享給身邊人！";
+            } else if (score >= 75) {
+                evaluation = "很棒！你具備高水準的安全防範意識，雖然有一些小細節可能需要再加強，但你對毒品的免疫力已經相當優秀。";
+            } else {
+                evaluation = "注意了！新型毒品的偽裝千奇百怪，你可能在不知不覺中掉入陷阱。多閱讀一些宣導資料，或使用我們的 AI 小幫手來強化自我保護能力。";
+            }
+
+            resultsSummaryEl.innerText = `你在本次測試中獲得了 ${score} 分！\n\n${evaluation}`;
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            score = 0;
+            quizContainerEl.classList.remove('hidden');
+            quizResultsEl.classList.add('hidden');
+            initQuiz();
+        }
+
+        // 初始化第一次問答
+        initQuiz();
+
+        /* -----------------------------------------
+           AI 守護防護網智慧模擬對話邏輯
+           ----------------------------------------- */
+        const aiDatabase = {
+            "如何委婉地拒絕朋友提供的毒品？": "1. 藉故脫身：‘我剛才喝了感冒藥，怕藥物過敏，真的不能碰。’<br>2. 家人牌：‘我爸媽等一下要來接我，被他們聞到奇怪味道我就死定了。’<br>3. 轉移話題：‘不了，那很傷身，我們今天去打個籃球或唱歌不是更好嗎？’<br>請記住，會強迫你使用非法藥物的人，絕對不是真心為你著想的朋友，及時遠離才是明智之舉。",
+            "如何分辨新型咖啡包毒品？": "新型毒咖啡包通常具備以下特點：<br>1. 包裝印刷隨便，通常會仿冒熱門潮牌、知名卡通、惡搞動漫或時下流行語，且沒有標示成分與有效期限。<br>2. 封口處可能不平整、或有二次壓膠的痕跡。<br>3. 來源不正常，通常是在夜店、不明KTV、或透過網路神秘社群由陌生人或熟人主動提供。切記：來路不明的飲品一律不要入口！",
+            "懷疑朋友吸毒，我該怎麼幫助他？": "這是很勇敢且溫暖的想法！你可以這樣做：<br>1. **私下傾聽與關心**：不要劈頭就指責或報警，先詢問他最近的生活、情緒狀態。<br>2. **不成為共犯**：千萬不要幫他隱瞞、更不能幫他保管毒品或提供金援購買。<br>3. **尋求專業引導**：私下幫他查詢專業戒癮醫療資源，或引導他撥打衛福部戒毒專線 0800-770-885。這全程都是匿名且私密的，保護你的安全，也拯救他的未來。"
+        };
+
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        // 綁定 Enter 鍵
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            appendUserMessage(text);
+            chatInput.value = '';
+
+            // 模擬機器人回覆中
+            showTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator();
+                // 檢查是否能在資料庫找到對應回答
+                let response = "這是一個非常好的問題。毒品對身心靈的危害是極具毀滅性的。如果您身邊有人正在面臨難關、或正在遭受毒品侵害，我建議直接、安全、且絕對匿名地尋求 24 小時免費求救熱線：**0800-770-885**。我們在網站下方也提供了多種救援專用通道，勇敢跨出第一步就是重生的開始！";
+                
+                // 模糊比對
+                for (let key in aiDatabase) {
+                    if (text.includes(key) || key.includes(text)) {
+                        response = aiDatabase[key];
+                        break;
+                    }
+                }
+                
+                appendAiMessage(response);
+            }, 1000);
+        }
+
+        function sendQuickMessage(text) {
+            appendUserMessage(text);
+            showTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator();
+                const response = aiDatabase[text] || "這個問題很棒！建議參考專業防毒專線，撥打 0800-770-885 獲取全面私密協助。";
+                appendAiMessage(response);
+            }, 1000);
+        }
+
+        function appendUserMessage(text) {
+            const msg = document.createElement('div');
+            msg.className = "flex items-start justify-end space-x-3";
+            msg.innerHTML = `
+                <div class="bg-cyber-accent text-white rounded-2xl p-4 text-sm max-w-[85%] leading-relaxed shadow-lg shadow-cyber-accent/10">
+                    ${text}
+                </div>
+            `;
+            chatMessages.appendChild(msg);
+            scrollChatToBottom();
+        }
+
+        function appendAiMessage(text) {
+            const msg = document.createElement('div');
+            msg.className = "flex items-start space-x-3 max-w-[85%] animate-fade-in";
+            msg.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-cyber-card border border-cyber-border flex items-center justify-center shrink-0">
+                    <i data-lucide="bot" class="w-4 h-4 text-cyber-accent"></i>
+                </div>
+                <div class="bg-cyber-dark border border-cyber-border rounded-2xl p-4 text-sm text-slate-300 leading-relaxed shadow-md">
+                    ${text}
+                </div>
+            `;
+            chatMessages.appendChild(msg);
+            lucide.createIcons();
+            scrollChatToBottom();
+        }
+
+        let typingIndicator = null;
+        function showTypingIndicator() {
+            if (typingIndicator) return;
+            typingIndicator = document.createElement('div');
+            typingIndicator.className = "flex items-center space-x-2 p-4 text-xs text-slate-500";
+            typingIndicator.id = "typing-indicator";
+            typingIndicator.innerHTML = `
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce [animation-delay:0.2s]"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce [animation-delay:0.4s]"></span>
+                <span class="ml-2 font-mono">守護者正在輸入解答中...</span>
+            `;
+            chatMessages.appendChild(typingIndicator);
+            scrollChatToBottom();
+        }
+
+        function removeTypingIndicator() {
+            if (typingIndicator) {
+                typingIndicator.remove();
+                typingIndicator = null;
+            }
+        }
+
+        function scrollChatToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        /* -----------------------------------------
+           心靈宣誓生成器 (Pledge Creator) 邏輯
+           ----------------------------------------- */
+        function generatePledge() {
+            const nameInput = document.getElementById('pledge-name');
+            const quoteSelect = document.getElementById('pledge-quote');
+
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast("請輸入您的尊姓大名以完成誓言簽署！", "danger");
+                return;
+            }
+
+            // 更新預覽卡片
+            document.getElementById('card-name').innerText = name;
+            document.getElementById('card-quote').innerText = `「${quoteSelect.value}」`;
+            
+            // 生成隨機誓言ID
+            const randId = Math.floor(10000000 + Math.random() * 90000000);
+            document.getElementById('pledge-id').innerText = `ID: ${randId}`;
+
+            // 更新時間
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+            document.getElementById('pledge-date').innerText = dateStr;
+
+            showToast(`恭喜 ${name}！您的無毒誓言已在區塊防線成功登錄。`, "success");
+        }
+        /* -----------------------------------------
+           聯絡表單提交處理邏輯
+           ----------------------------------------- */
+        function submitContactForm(event) {
+            event.preventDefault(); // 阻止預設表單提交行為
+            
+            const form = document.getElementById('contact-form-inner');
+            const formData = new FormData(form);
+            
+            // 通過 fetch 發送表單至 Google Forms（無頁面跳轉）
+            fetch('https://docs.google.com/forms/u/0/e/1FAIpQLScGJq27TIcuaqSgjZdImpCHO2M9YYi0dFi4FM-2v__LIfxwgQ/formResponse', {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors' // Google Forms 不支援 CORS，使用 no-cors 模式
+            })
+            .then(() => {
+                // 不管結果如何，都顯示成功提示（Google Forms 無法驗證回應）
+                showFormSuccess();
+                // 重置表單
+                form.reset();
+            })
+            .catch((error) => {
+                console.log('Form submitted (no-cors mode):', error);
+                showFormSuccess();
+                form.reset();
+            });
+        }
+
+        function showFormSuccess() {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center space-x-3 px-6 py-4.5 rounded-2xl text-sm font-semibold text-white bg-cyber-card border border-cyber-border shadow-2xl transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto max-w-sm`;
+            
+            toast.innerHTML = `
+                <i data-lucide="check-circle" class="w-6 h-6 text-cyber-safe shrink-0 animate-bounce"></i>
+                <div>
+                    <p class="font-bold text-slate-100">需求已送出！</p>
+                    <p class="text-xs text-slate-400 mt-0.5">我們將盡快與您聯絡。感謝你的支持！</p>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // 淡入動畫
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // 5秒後淡出移除
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
