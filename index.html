@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>謝源盛 Y.S. SHIEH | AI 智慧製造與電控機構整合專家</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0056A0',     // INNO-BLUE
+                        secondary: '#00C8FF',   // TEAL-GLOW
+                        accent: '#FF6600',      // ORANGE-ACTIVE
+                        dark: '#4D4D4D',        // STABLE-GREY
+                        slateLight: '#F4F6FF',  // NEUTRAL BASE
+                        skyGradient: '#E6F0F8'  // TECH-BLUE
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(37, 99, 235, 0.08)',
+                        'premium-hover': '0 20px 40px -15px rgba(124, 58, 237, 0.15)',
+                        'glow-primary': '0 0 20px rgba(37, 99, 235, 0.25)',
+                        'glow-accent': '0 0 25px rgba(16, 185, 129, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 基礎自訂樣式 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* 玻璃擬態 (Glassmorphism) */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(124, 58, 237, 0.3);
+            transform: translateY(-6px);
+        }
+
+        /* 滾動條美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 漸層文字 */
+        .text-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 進場動畫 (Scroll Animation Observer) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 首頁背景 Canvas 層 */
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* CTA 按鈕微互動樣式 */
+        .btn-gradient-border {
+            position: relative;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+        }
+        .btn-gradient-border::after {
+            content: '';
+            position: absolute;
+            top: -2px; bottom: -2px;
+            left: -2px; right: -2px;
+            background: linear-gradient(135deg, #0056A0, #00C8FF);
+            z-index: -1;
+            border-radius: 9999px;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen bg-slateLight selection:bg-primary/20 selection:text-dark">
+
+    <!-- 背景動態 Canvas 容器 -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <canvas id="bg-canvas"></canvas>
+        <!-- 柔和漸層光暈 (Soft Glow) -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-secondary/20 blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-2/3 right-1/4 translate-x-1/2 translate-y-1/2 w-[600px] h-[600px] rounded-full bg-secondary/15 blur-[150px] pointer-events-none"></div>
+    </div>
+
+    <!-- ==================== Header 導覽列 ==================== -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold shadow-md shadow-primary/10 group-hover:scale-105 transition-transform">
+                    YS
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-wider text-dark group-hover:text-primary transition-colors">Y.S. SHIEH</span>
+                    <span class="text-[10px] font-medium tracking-widest text-dark/50 uppercase">AI-Mechanics</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="text-sm font-medium text-dark/70 hover:text-primary transition-colors py-2">首頁</a>
+                <a href="#about" class="text-sm font-medium text-dark/70 hover:text-primary transition-colors py-2">關於我</a>
+                <a href="#services" class="text-sm font-medium text-dark/70 hover:text-primary transition-colors py-2">服務項目</a>
+                <a href="#portfolio" class="text-sm font-medium text-dark/70 hover:text-primary transition-colors py-2">實績作品</a>
+                <a href="#blog" class="text-sm font-medium text-dark/70 hover:text-primary transition-colors py-2">技術部落格</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-semibold hover:shadow-lg hover:shadow-secondary/20 hover:-translate-y-0.5 transition-all">
+                    聯絡諮詢
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-dark/80 hover:text-primary focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-xl transition-transform" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-md border-b border-slateLight/70 py-6 px-6 shadow-xl flex flex-col gap-4">
+            <a href="#hero" class="mobile-link text-base font-semibold text-dark/80 hover:text-primary py-2 border-b border-slateLight/80">首頁</a>
+            <a href="#about" class="mobile-link text-base font-semibold text-dark/80 hover:text-primary py-2 border-b border-slateLight/80">關於我</a>
+            <a href="#services" class="mobile-link text-base font-semibold text-dark/80 hover:text-primary py-2 border-b border-slateLight/80">服務項目</a>
+            <a href="#portfolio" class="mobile-link text-base font-semibold text-dark/80 hover:text-primary py-2 border-b border-slateLight/80">實績作品</a>
+            <a href="#blog" class="mobile-link text-base font-semibold text-dark/80 hover:text-primary py-2 border-b border-slateLight/80">技術部落格</a>
+            <a href="#contact" class="mobile-link block text-center px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold shadow-md">
+                聯絡諮詢
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== Hero 首頁區塊 ==================== -->
+    <section id="hero" class="relative min-h-screen pt-24 flex items-center justify-center px-6 lg:px-12 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center z-10 relative mt-10">
+            <!-- 專業形象徽章 -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs lg:text-sm font-semibold mb-8 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+                <span>深耕工業現場 8 年 • AI 智慧製造新思維</span>
+            </div>
+
+            <!-- 主標題 (打字機效果) -->
+            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black text-dark tracking-tight leading-tight min-h-[4rem] sm:min-h-[6rem] lg:min-h-[9rem] flex flex-col justify-center items-center">
+                <span class="text-gradient">謝源盛 Y.S. SHIEH</span>
+                <span id="typewriter" class="text-2xl sm:text-4xl lg:text-5xl font-bold text-dark/65 mt-2 sm:mt-4 border-r-4 border-primary pr-2 animate-pulse-fast"></span>
+            </h1>
+
+            <!-- 副標題 -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-dark/60 font-light leading-relaxed mt-6 mb-12">
+                兼具深厚機電實作底蘊與 AI 前沿思維的電控機構研發工程師。<br class="hidden sm:inline">
+                致力於將「傳統工業硬體」與「智慧演算法」無縫串接，打造高穩定、高精準的工業級原型機。
+            </p>
+
+            <!-- 核心 CTA 按鈕 (特殊 Hover 狀態變更) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" id="hero-cta" class="btn-gradient-border relative inline-flex items-center justify-center px-10 py-5 rounded-full text-primary font-bold text-base tracking-wider transition-all duration-500 ease-out z-10 group overflow-hidden">
+                    <!-- 滑動背景色塊 -->
+                    <span class="absolute inset-0 w-full h-full bg-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out -z-10"></span>
+                    <span id="cta-text" class="flex items-center gap-2 transition-all duration-300">
+                        <i class="fa-regular fa-calendar-check text-lg"></i>
+                        立即預約諮詢
+                    </span>
+                </a>
+                <a href="#portfolio" class="px-8 py-5 rounded-full border border-slateLight/70 bg-white/50 text-dark/70 font-semibold hover:border-slateLight hover:bg-white hover:text-dark transition-all duration-300">
+                    瀏覽實績作品
+                </a>
+            </div>
+
+            <!-- 簡單數據統計 -->
+            <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-20 pt-8 border-t border-slateLight/70">
+                <div class="text-center">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-primary">8+</p>
+                    <p class="text-xs text-dark/50 mt-1">工業現場資歷</p>
+                </div>
+                <div class="text-center border-x border-slateLight/70">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-secondary">3+</p>
+                    <p class="text-xs text-dark/50 mt-1">中鋼大型專案</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-accent">5+</p>
+                    <p class="text-xs text-dark/50 mt-1">國家與競賽認證</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 裝飾幾何網格 -->
+        <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent"></div>
+    </section>
+
+    <!-- ==================== About 關於我區塊 ==================== -->
+    <section id="about" class="py-24 px-6 lg:px-12 bg-skyGradient relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <!-- 區塊標題 -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3.5 py-1.5 rounded-full">ABOUT ME</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-dark mt-3">串聯「理論與實作」的關鍵橋梁</h2>
+                <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 雙欄/高級網格佈局 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                
+                <!-- 左欄：故事與職涯理念 (占7欄) -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <div class="glass-card p-8 lg:p-10 rounded-3xl shadow-premium">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                                <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark">匠人精神與 AI 創新的完美融合</h3>
+                        </div>
+                        <p class="text-dark/65 leading-relaxed mb-6">
+                            我是<strong>謝源盛</strong>，一位深耕電控機構與智慧製造領域研發的工程師。在高度講求穩定性與容錯率極低的工業現場擁有 <strong>8 年實作底蘊</strong>。我堅信：「卓越的系統不是在實驗室裡空想出來的，而是在高熱、高震動的工業一線，伴隨無數次調試而生的。」
+                        </p>
+                        <p class="text-dark/65 leading-relaxed mb-6">
+                            在與<strong>中鋼產線</strong>的深度合作中，我主導並落實了多套工業級光學檢測系統，不僅實現了精密電路的無縫整合，更引入前沿的 <strong>AI 視覺缺陷檢測技術</strong>，解決傳統光學檢測容易誤判的痛點。
+                        </p>
+                        
+                        <div class="border-t border-slateLight/70 pt-6 mt-6">
+                            <blockquote class="border-l-4 border-secondary pl-4 py-2 text-dark/60 italic font-medium">
+                                「以精密的電控硬體為骨架，用靈活的 AI 軟體為靈魂，架起實作與創新的鋼鐵長橋。」
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右欄：數據、徽章、證照 (占5欄) -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <!-- 專業認證卡片 -->
+                    <div class="glass-card p-8 rounded-3xl shadow-premium">
+                        <h4 class="text-lg font-bold text-dark mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-award text-secondary text-xl"></i>
+                            國家級專業認證與實績
+                        </h4>
+                        
+                        <div class="space-y-4">
+                            <!-- 認證 1 -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/50 border border-slateLight/60 hover:bg-white transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-dark">全國技藝競賽</h5>
+                                    <p class="text-xs text-dark/60 mt-1">榮獲優勝獎項，體現精湛的實作技能與邏輯排查能力。</p>
+                                </div>
+                            </div>
+                            <!-- 認證 2 -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/50 border border-slateLight/60 hover:bg-white transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-dark">工業配線乙級證照</h5>
+                                    <p class="text-xs text-dark/60 mt-1">國家級電力與控制系統架構配線專業水準認證。</p>
+                                </div>
+                            </div>
+                            <!-- 認證 3 -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/50 border border-slateLight/60 hover:bg-white transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-dark">數位電子乙級證照</h5>
+                                    <p class="text-xs text-dark/60 mt-1">精準掌握電路板佈局（PCB Design）與微控制器邏輯設計。</p>
+                                </div>
+                            </div>
+                            <!-- 認證 4 -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/50 border border-slateLight/60 hover:bg-white transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
+                                    <i class="fa-solid fa-house-lightning"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-dark">室內配線證照</h5>
+                                    <p class="text-xs text-dark/60 mt-1">具備現場用電安全與強弱電路統合規劃之合法能力。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Services 服務項目區塊 ==================== -->
+    <section id="services" class="py-24 px-6 lg:px-12 bg-white relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <!-- 區塊標題 -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3.5 py-1.5 rounded-full">SERVICES</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-dark mt-3">一站式研發服務項目</h2>
+                <p class="text-dark/60 mt-2">提供從電路打樣、現場高標準調試，到前沿 AI 缺陷檢測部署的完整鏈路</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 服務卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- 服務 1 -->
+                <div class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 shadow-sm">
+                            <i class="fa-solid fa-compass-drafting text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">精密電路整合 & 機構打樣</h3>
+                        <p class="text-dark/60 text-sm leading-relaxed">
+                            結合實務經驗，提供流暢的硬體一站式開發服務。從原理圖繪製、PCB layout，到一比一機構快速打樣，在實體化初期便避免機構與電路干擾，確保量產及試驗可行性。
+                        </p>
+                    </div>
+                    <div class="border-t border-slateLight/70 pt-6 mt-8 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-dark/50">快速打樣 • 精準無干擾</span>
+                        <a href="#contact" class="text-xs font-bold text-primary flex items-center gap-1 hover:text-secondary transition-colors">
+                            了解更多 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 服務 2 -->
+                <div class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 shadow-sm">
+                            <i class="fa-solid fa-gears text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">現場系統安裝與調試 (Commissioning)</h3>
+                        <p class="text-dark/60 text-sm leading-relaxed">
+                            豐富的重工業與高精度現場經驗，克服現場粉塵、電磁波干擾與極端高溫等惡劣環境，主導高效配線、訊號屏蔽及聯調測試，保證原型機落地無阻，穩定上線運轉。
+                        </p>
+                    </div>
+                    <div class="border-t border-slateLight/70 pt-6 mt-8 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-dark/50">高抗干擾 • 強韌穩定度</span>
+                        <a href="#contact" class="text-xs font-bold text-secondary flex items-center gap-1 hover:text-primary transition-colors">
+                            了解更多 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 服務 3 -->
+                <div class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-6 shadow-sm">
+                            <i class="fa-solid fa-brain text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">AI 工業光學缺陷檢測系統</h3>
+                        <p class="text-dark/60 text-sm leading-relaxed">
+                            運用機器視覺與深度學習演算法，對產品表面擦傷、裂紋等微小瑕疵進行即時智慧識別與精準定位，實現瑕疵數位化建檔，極大提升檢出率並優化製程控制。
+                        </p>
+                    </div>
+                    <div class="border-t border-slateLight/70 pt-6 mt-8 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-dark/50">智慧辨識 • 製程優化</span>
+                        <a href="#contact" class="text-xs font-bold text-accent flex items-center gap-1 hover:text-primary transition-colors">
+                            了解更多 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Portfolio 實績作品區塊 ==================== -->
+    <section id="portfolio" class="py-24 px-6 lg:px-12 bg-skyGradient relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <!-- 區塊標題 -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3.5 py-1.5 rounded-full">PORTFOLIO</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-dark mt-3">產業實績展示</h2>
+                <p class="text-dark/60 mt-2">深耕中鋼產線，從藍圖設計到現場部署的鋼鐵之作</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 作品網格 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- 專案 1 -->
+                <div class="glass-card overflow-hidden rounded-3xl shadow-premium flex flex-col justify-between reveal">
+                    <div>
+                        <!-- 類 3D 抽象漸層區塊，取代普通圖片 -->
+                        <div class="h-48 bg-gradient-to-br from-blue-400 via-indigo-400 to-primary p-6 relative flex flex-col justify-between">
+                            <span class="self-start px-3 py-1 text-xs font-semibold text-white bg-black/20 backdrop-blur-md rounded-full">工業原型機</span>
+                            <div class="text-white">
+                                <p class="text-xs text-blue-100 uppercase tracking-widest">中鋼智能化專案</p>
+                                <p class="text-xl font-bold mt-1">條鋼熱檢系統</p>
+                            </div>
+                            <div class="absolute -right-10 -bottom-10 w-36 h-36 bg-white/10 rounded-full blur-xl"></div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-lg font-bold text-dark mb-3">條鋼表面熱態高精準度檢測</h4>
+                            <p class="text-sm text-dark/60 leading-relaxed">
+                                主導研發、精密配線與現場調試。在面對高溫熱輻射與高粉塵干擾的極端環境下，架設抗高溫防護裝備，結合多角度高解析相機，成功對高溫鋼棒表面進行精準採集與缺陷預判，大幅優化鋼廠源頭品管。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 border-t border-slateLight/70 flex items-center justify-between text-xs font-semibold text-dark/50">
+                        <span>核心技術：高溫訊號屏蔽 / 光學防護</span>
+                        <span class="text-primary">已落地部署</span>
+                    </div>
+                </div>
+
+                <!-- 專案 2 -->
+                <div class="glass-card overflow-hidden rounded-3xl shadow-premium flex flex-col justify-between reveal">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-purple-400 via-pink-400 to-secondary p-6 relative flex flex-col justify-between">
+                            <span class="self-start px-3 py-1 text-xs font-semibold text-white bg-black/20 backdrop-blur-md rounded-full">光學AI系統</span>
+                            <div class="text-white">
+                                <p class="text-xs text-purple-100 uppercase tracking-widest">中鋼智能化專案</p>
+                                <p class="text-xl font-bold mt-1">熱軋成品卷型檢驗系統</p>
+                            </div>
+                            <div class="absolute -right-10 -bottom-10 w-36 h-36 bg-white/10 rounded-full blur-xl"></div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-lg font-bold text-dark mb-3">成品熱軋捲形貌尺寸高精量測</h4>
+                            <p class="text-sm text-dark/60 leading-relaxed">
+                                針對高速行進間的重工業成品卷，深度融合高精度線雷射與 3D 視覺辨識演算法。實現成品尺寸缺陷（如邊緣坍塌、端面不平整等）即時掃描、分析與精準反饋，優化後續倉儲與運輸安全。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 border-t border-slateLight/70 flex items-center justify-between text-xs font-semibold text-dark/50">
+                        <span>核心技術：3D線雷射 / AI影像解析</span>
+                        <span class="text-secondary">穩定運行中</span>
+                    </div>
+                </div>
+
+                <!-- 專案 3 -->
+                <div class="glass-card overflow-hidden rounded-3xl shadow-premium flex flex-col justify-between reveal">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-emerald-400 via-teal-400 to-accent p-6 relative flex flex-col justify-between">
+                            <span class="self-start px-3 py-1 text-xs font-semibold text-white bg-black/20 backdrop-blur-md rounded-full">高精度儀具</span>
+                            <div class="text-white">
+                                <p class="text-xs text-emerald-100 uppercase tracking-widest">中鋼智能化專案</p>
+                                <p class="text-xl font-bold mt-1">直棒鋼直度量測系統</p>
+                            </div>
+                            <div class="absolute -right-10 -bottom-10 w-36 h-36 bg-white/10 rounded-full blur-xl"></div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-lg font-bold text-dark mb-3">棒鋼直線偏差精密監控</h4>
+                            <p class="text-sm text-dark/60 leading-relaxed">
+                                研發之微米級非接觸式直度量測硬體系統，整合雷射位移計與精確機械平移台。透過高頻採集棒鋼表面空間坐標資訊，完成即時演算法擬合，產出直線度精準報告。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 border-t border-slateLight/70 flex items-center justify-between text-xs font-semibold text-dark/50">
+                        <span>核心技術：微米測量 / 多點數據融合</span>
+                        <span class="text-accent">指標級成效</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Blog 技術部落格區塊 ==================== -->
+    <section id="blog" class="py-24 px-6 lg:px-12 bg-white relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <!-- 區塊標題 -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3.5 py-1.5 rounded-full">BLOG</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-dark mt-3">技術部落格</h2>
+                <p class="text-dark/60 mt-2">分享一線實戰技術積累，讓智慧科技與工業現場深度連結</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 網格佈局 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- 文章 1 -->
+                <article class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center gap-3 text-xs font-medium text-dark/50 mb-4">
+                            <span><i class="fa-regular fa-calendar-days mr-1.5"></i>2026.04.12</span>
+                            <span>•</span>
+                            <span class="text-primary font-bold">電控抗噪</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3 hover:text-primary transition-colors">
+                            <a href="#blog">談重工業環境下的類比/數位訊號防干擾架構與對策</a>
+                        </h3>
+                        <p class="text-dark/60 text-sm leading-relaxed mb-6">
+                            鋼鐵廠內存在大量高頻變頻器與強力馬達，所產生的電磁波是訊號的天敵。本文分享我如何運用屏蔽雙絞線、合理星形接地、光電隔離以及多級低通濾波電路，保證毫安級傳感器數據零失真傳輸的硬體設計心得。
+                        </p>
+                    </div>
+                    <div class="border-t border-slateLight/70 pt-5 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs text-primary font-bold">YS</div>
+                            <span class="text-xs font-semibold text-dark/65">謝源盛 撰寫</span>
+                        </div>
+                        <span class="text-xs text-dark/50">閱讀時間約 8 分鐘</span>
+                    </div>
+                </article>
+
+                <!-- 文章 2 -->
+                <article class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center gap-3 text-xs font-medium text-dark/50 mb-4">
+                            <span><i class="fa-regular fa-calendar-days mr-1.5"></i>2026.05.03</span>
+                            <span>•</span>
+                            <span class="text-purple-600 font-bold">人工智慧</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3 hover:text-secondary transition-colors">
+                            <a href="#blog">工業光學檢測引入 AI 缺陷識別的落地挑戰與實踐路徑</a>
+                        </h3>
+                        <p class="text-dark/60 text-sm leading-relaxed mb-6">
+                            傳統Rule-based演算法在面对複雜形變與反光表面瑕疵時常感無力。本文深度探討如何將輕量化 YOLO/CNN 嵌入工業端側控制器中，如何收集「高質量鋼材缺陷樣本」，並克服工業相機曝光延遲，達到毫秒級即時缺陷檢出。
+                        </p>
+                    </div>
+                    <div class="border-t border-slateLight/70 pt-5 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-xs text-secondary font-bold">YS</div>
+                            <span class="text-xs font-semibold text-dark/65">謝源盛 撰寫</span>
+                        </div>
+                        <span class="text-xs text-dark/50">閱讀時間約 12 分鐘</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Core Products 核心產品與技術解決方案區塊 ==================== -->
+    <section id="solutions" class="py-24 px-6 lg:px-12 bg-white relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <!-- 區塊標題 -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3.5 py-1.5 rounded-full">CORE SOLUTIONS</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-dark mt-3">核心產品與技術解決方案</h2>
+                <p class="text-dark/60 mt-2">提供專業的硬體配線與機構安裝服務，確保您的系統高效穩定運行</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 解決方案卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                
+                <!-- 解決方案 1: 硬體配線 -->
+                <div class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 shadow-sm">
+                            <i class="fa-solid fa-plug text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">硬體配線</h3>
+                        <p class="text-dark/60 text-sm leading-relaxed">
+                            協助設備硬體接線。我提供專業的電源、訊號、控制線路配線方案，確保每條線路都符合工業標準，實現高可靠性與低干擾的電氣連接。從規劃、施工到驗收，一貫化的品質管控。
+                        </p>
+                    </div>
+                    <div class="border-t border-slateLight/70 pt-6 mt-8 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-dark/50">專業施工 • 標準合規</span>
+                        <a href="#contact" class="text-xs font-bold text-primary flex items-center gap-1 hover:text-secondary transition-colors">
+                            諮詢方案 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 解決方案 2: 機構安裝 -->
+                <div class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 shadow-sm">
+                            <i class="fa-solid fa-wrench text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">機構安裝</h3>
+                        <p class="text-dark/60 text-sm leading-relaxed">
+                            協助現場機構安裝及校正。我擁有豐富的現場經驗，熟悉各類精密設備的組裝、對位與精度校準。從基礎架設、零件組裝到精密調試，確保機構達到設計精度與穩定性。
+                        </p>
+                    </div>
+                    <div class="border-t border-slateLight/70 pt-6 mt-8 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-dark/50">精密對位 • 現場校正</span>
+                        <a href="#contact" class="text-xs font-bold text-secondary flex items-center gap-1 hover:text-primary transition-colors">
+                            諮詢方案 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== External Dependencies / 社群與表單區塊 ==================== -->
+    <section id="dependencies" class="py-24 px-6 lg:px-12 bg-skyGradient relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3.5 py-1.5 rounded-full">DEPENDENCIES</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-dark mt-3">多元社群與需求表單</h2>
+                <p class="text-dark/60 mt-2">以下為我的外部社群連結與需求表單入口，方便快速對接與專案需求提交。</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover reveal">
+                    <h3 class="text-xl font-bold text-dark mb-6">多元社群連結</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="https://aistudy.pse.is/linemdsgroup" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-3xl border border-slateLight/60 bg-white transition hover:border-primary hover:bg-primary/10">
+                            <span class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center text-2xl text-emerald-600">
+                                <i class="fa-brands fa-line"></i>
+                            </span>
+                            <div>
+                                <p class="text-sm font-semibold text-dark">LINE</p>
+                                <p class="text-xs text-dark/50">加入社群對話</p>
+                            </div>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-3xl border border-slateLight/60 bg-white transition hover:border-primary hover:bg-primary/10">
+                            <span class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-2xl text-blue-700">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </span>
+                            <div>
+                                <p class="text-sm font-semibold text-dark">Facebook</p>
+                                <p class="text-xs text-dark/50">企業社群頁面</p>
+                            </div>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-3xl border border-slateLight/60 bg-white transition hover:border-secondary hover:bg-secondary/10">
+                            <span class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center text-2xl text-secondary">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </span>
+                            <div>
+                                <p class="text-sm font-semibold text-dark">LinkedIn</p>
+                                <p class="text-xs text-dark/50">專業人脈連結</p>
+                            </div>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-3xl border border-slateLight/60 bg-white transition hover:border-slate-900 hover:bg-slateLight/70">
+                            <span class="w-12 h-12 rounded-2xl bg-slateLight/70 flex items-center justify-center text-2xl text-dark">
+                                <i class="fa-brands fa-github"></i>
+                            </span>
+                            <div>
+                                <p class="text-sm font-semibold text-dark">GitHub</p>
+                                <p class="text-xs text-dark/50">專案原始碼展示</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl shadow-premium hover:shadow-premium-hover reveal flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-dark mb-4">填寫需求表單</h3>
+                        <p class="text-dark/60 text-sm leading-relaxed mb-8">
+                            若您有專案需求、技術問題或現場支援需求，請直接透過我的 Google Form 提交詳細資訊，我會儘速回覆並安排後續對接。
+                        </p>
+                        <div class="space-y-4 text-sm text-dark/60">
+                            <div class="flex items-start gap-3">
+                                <span class="mt-1 text-primary"><i class="fa-solid fa-check"></i></span>
+                                <span>快速提交專案需求</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="mt-1 text-primary"><i class="fa-solid fa-check"></i></span>
+                                <span>支援現場安裝 / 配線 / 校正需求</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="mt-1 text-primary"><i class="fa-solid fa-check"></i></span>
+                                <span>立即連結 Google Form，建立專案對接流程</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://forms.gle/C8FwfeL2ymcEdwFC9" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary to-secondary px-6 py-4 text-white font-bold shadow-lg hover:from-accent hover:to-primary transition-all duration-300">
+                        填寫需求表單
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Contact 聯絡與預約區塊 ==================== -->
+    <section id="contact" class="py-24 px-6 lg:px-12 bg-skyGradient relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <!-- 區塊標題 -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3.5 py-1.5 rounded-full">CONTACT ME</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-dark mt-3">建立智慧製造與工業科技新合作</h2>
+                <p class="text-dark/60 mt-2">無論是學術研討、一站式原型機研發、或是企業技術顧問諮詢，誠摯歡迎與我聯繫。</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 高級聯絡卡片佈局 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-6xl mx-auto">
+                
+                <!-- 左側：直接諮詢聯絡管道 -->
+                <div class="lg:col-span-5 space-y-6 flex flex-col justify-between reveal">
+                    <div class="glass-card p-8 lg:p-10 rounded-3xl shadow-premium flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-dark mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-primary"></i>
+                                技術對接通道
+                            </h3>
+                            <p class="text-dark/60 text-sm leading-relaxed mb-8">
+                                專案需求、技術諮詢、現場調試委託，歡迎隨時通過以下管道留言與對接：
+                            </p>
+
+                            <!-- 聯絡方式列表 -->
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-dark/50">專屬信箱</p>
+                                        <a href="mailto:shiehys.contact@gmail.com" class="text-sm font-semibold text-dark/80 hover:text-primary transition-colors">
+                                            shiehys.contact@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+                                        <i class="fa-brands fa-linkedin-in"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-dark/50">LinkedIn</p>
+                                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-dark/80 hover:text-secondary transition-colors">
+                                            謝源盛 Y.S. SHIEH
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-dark/50">服務地區</p>
+                                        <p class="text-sm font-semibold text-dark/80">台灣・全台高精實作現場對接</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 免責與效率保證 -->
+                        <div class="mt-12 p-4 rounded-2xl bg-white/50 border border-slateLight/70 text-xs text-dark/50 leading-relaxed flex gap-2 items-start">
+                            <i class="fa-solid fa-circle-info text-blue-500 mt-0.5"></i>
+                            <span>所有合作信件與預約諮詢，我將於 24 小時內親自審閱並給予專業初步回覆。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：Google日曆預約按鈕區塊（核心CTA行動呼籲） -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="glass-card p-8 lg:p-10 rounded-3xl shadow-premium h-full flex flex-col justify-between relative overflow-hidden group">
+                        
+                        <!-- 背景裝飾漸層暈染 -->
+                        <div class="absolute -right-20 -top-20 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:bg-accent/10 transition-colors duration-500"></div>
+
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-6">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <span>Google Calendar 快速線上對接</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark mb-4">預約一對一技術諮詢會議</h3>
+                            <p class="text-dark/60 text-sm leading-relaxed mb-8">
+                                已為您無縫串接我的 Google 日曆。您可以直接挑選我們雙方都空閒的時段，進行線上或線下 20 分鐘的初步專案可行性研討與電控架構診斷。
+                            </p>
+                            
+                            <!-- 特製行程表細節 -->
+                            <div class="space-y-4 mb-8">
+                                <div class="flex items-center gap-3 text-sm text-dark/65">
+                                    <i class="fa-solid fa-clock text-dark/50 w-5"></i>
+                                    <span>初次會議：20-30 分鐘</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm text-dark/65">
+                                    <i class="fa-solid fa-video text-dark/50 w-5"></i>
+                                    <span>形式：Google Meet 線上視訊 / 電話研討</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm text-dark/65">
+                                    <i class="fa-solid fa-clipboard-list text-dark/50 w-5"></i>
+                                    <span>覆蓋範圍：電控整合諮詢、機構可行性打樣分析、AI 視覺落地可行性分析</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 顯著日曆預約連結卡片 -->
+                        <a href="https://calendar.app.google/PeoNUXfmYSwRkLyx6" target="_blank" rel="noopener noreferrer" class="relative overflow-hidden w-full py-5 rounded-2xl bg-gradient-to-r from-primary to-secondary hover:from-accent hover:to-accent text-white font-extrabold text-base tracking-widest text-center shadow-lg hover:shadow-accent/20 hover:-translate-y-1 transition-all duration-300 block">
+                            <span class="relative z-10 flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-circle-check text-xl"></i>
+                                立即安排日曆預約 (Google Calendar)
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Footer 頁尾 ==================== -->
+    <footer class="bg-white border-t border-slateLight/70 py-12 px-6 lg:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- 品牌徽章 -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+                    YS
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-extrabold text-dark/80 tracking-wider">Y.S. SHIEH</span>
+                    <span class="text-[9px] text-dark/50 uppercase tracking-widest">謝源盛個人品牌官方網站</span>
+                </div>
+            </div>
+
+            <!-- 版權與說明 -->
+            <p class="text-xs text-dark/50 text-center md:text-right leading-relaxed">
+                © 2026 謝源盛 Y.S. SHIEH. All Rights Reserved. <br class="md:hidden">
+                Crafted with <i class="fa-solid fa-heart text-red-400"></i> & AI Futurism.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== JavaScript 程式碼控制區塊 ==================== -->
+    <script>
+        // ==================== (1) HTML5 Canvas 科技風網格背景 ====================
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const particles = [];
+        const maxParticles = 60; // 粒子數量，確保優雅不密集
+        let mouseX = 0;
+        let mouseY = 0;
+        let mouseActive = false;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? 'rgba(37, 99, 235, 0.15)' : 'rgba(124, 58, 237, 0.15)'; // 科技藍與高級紫
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // 邊緣反彈
+                if (this.x < 0 || this.x > width) this.vx = -this.vx;
+                if (this.y < 0 || this.y > height) this.vy = -this.vy;
+
+                // 游標吸引互動
+                if (mouseActive) {
+                    const dx = mouseX - this.x;
+                    const dy = mouseY - this.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 200) {
+                        this.x += dx * 0.005;
+                        this.y += dy * 0.005;
+                    }
+                }
+            }
+        }
+
+        // 初始化粒子
+        function initParticles() {
+            particles.length = 0;
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        // 連接粒子形成科技網格
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(37, 99, 235, ${0.05 * (1 - dist / 120)})`; // 漸變極淡連線
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // 動畫循環
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // 繪製與更新粒子
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        // 監聽視窗縮放與滑鼠活動
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            mouseActive = true;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouseActive = false;
+        });
+
+        // 啟動 Canvas 動畫
+        initParticles();
+        animate();
+
+
+        // ==================== (2) Hero 打字機特效 ====================
+        const textArray = ["相逢即是有緣，把握每個當下", "用 AI 技術優化工業製程", "用機電實作打造鋼鐵長橋"];
+        let textIndex = 0;
+        let charIndex = 0;
+        const typewriterElement = document.getElementById('typewriter');
+        let isDeleting = false;
+        let typingSpeed = 150;
+
+        function type() {
+            const currentString = textArray[textIndex];
+            
+            if (isDeleting) {
+                // 刪除字元
+                typewriterElement.textContent = currentString.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 75; // 刪除時稍微加快速度
+            } else {
+                // 輸入字元
+                typewriterElement.textContent = currentString.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 150;
+            }
+
+            // 完成輸入一整句
+            if (!isDeleting && charIndex === currentString.length) {
+                typingSpeed = 2000; // 在句末停留 2 秒
+                isDeleting = true;
+            } 
+            // 完成刪除一整句
+            else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % textArray.length; // 循環播放
+                typingSpeed = 500; // 稍作停頓後再輸入
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+
+        // 啟動打字機
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 1000);
+        });
+
+
+        // ==================== (3) CTA 按鈕高規格互動 (Hover 狀態轉換) ====================
+        const heroCta = document.getElementById('hero-cta');
+        const ctaText = document.getElementById('cta-text');
+
+        const defaultContent = `<i class="fa-regular fa-calendar-check text-lg"></i> 立即預約諮詢`;
+        const activeContent = `<span class="tracking-wide">Status: Ready to Connect</span>`;
+
+        heroCta.addEventListener('mouseenter', () => {
+            // 文字淡出與變更
+            ctaText.style.opacity = '0';
+            ctaText.style.transform = 'translateY(-4px)';
+            
+            setTimeout(() => {
+                ctaText.innerHTML = activeContent;
+                ctaText.style.opacity = '1';
+                ctaText.style.transform = 'translateY(0)';
+                
+                // 視覺樣式變更為薄荷綠光暈與文字綠色
+                heroCta.classList.add('shadow-glow-accent', 'text-emerald-700');
+                heroCta.classList.remove('text-primary');
+            }, 150);
+        });
+
+        heroCta.addEventListener('mouseleave', () => {
+            // 文字淡回預設狀態
+            ctaText.style.opacity = '0';
+            ctaText.style.transform = 'translateY(4px)';
+            
+            setTimeout(() => {
+                ctaText.innerHTML = defaultContent;
+                ctaText.style.opacity = '1';
+                ctaText.style.transform = 'translateY(0)';
+                
+                // 恢復為原本科技藍光暈與文字
+                heroCta.classList.remove('shadow-glow-accent', 'text-emerald-700');
+                heroCta.classList.add('text-primary');
+            }, 150);
+        });
+
+
+        // ==================== (4) 行動版導覽列 RWD 漢堡選單 ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars text-xl transition-transform';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark text-xl transition-transform rotate-90';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // 點擊任何導覽連結後自動關閉選單
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+
+        // ==================== (5) 頁面平滑滾動與導覽列陰影動態切換 ====================
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md', 'py-1');
+                header.classList.remove('py-0');
+            } else {
+                header.classList.remove('shadow-md', 'py-1');
+            }
+        });
+
+
+        // ==================== (6) 高級滾動進場特效 (Intersection Observer) ====================
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // 一旦呈現便停止重複觀察
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1, // 元素出現 10% 即觸發進場動畫
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        reveals.forEach(element => {
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
